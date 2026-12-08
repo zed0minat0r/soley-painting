@@ -13,3 +13,6 @@ its agent-loop docs are in `docs/agent-loop/`.
 - Deploys: GitHub Pages (https://zed0minat0r.github.io/soley-painting/) and Vercel (soley-painting.vercel.app,
   static via vercel.json). Text links with `?v=<short sha>`.
 - Image URLs carry `?h=<sha1[:8]>` of their bytes; re-stamp after replacing an image.
+- Services are a scroll-locked sideways section (`.hs`, cards built from `DATA.services`); the color tool has a
+  drag handle comparing the painted walls with the original photo (`--p` on `#viz`). No big-number stat rows
+  (Matt's rule): the strip under the hero is icons. Phones: centered column, 8vw gutters.
