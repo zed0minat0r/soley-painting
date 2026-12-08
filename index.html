@@ -83,7 +83,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;op
 .rise{transition:opacity 1s var(--ease),transform 1s var(--ease)}
 
 /* ---------- NAV ---------- */
-nav{position:sticky;top:0;z-index:50;background:rgba(243,238,228,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav{position:sticky;top:0;z-index:50;background:transparent;border-bottom:1px solid transparent;transition:border-color .3s,background .35s,color .35s;color:#fff}
+nav.sc{background:rgba(243,238,228,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink)}
+nav:not(.sc) .logo small{color:rgba(255,255,255,.75)}
 nav.sc{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font:800 21px/1 var(--display);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px}
@@ -93,8 +95,12 @@ nav .call{min-height:42px;padding:0 1.1em;font-size:15px}
 
 /* ---------- HERO ---------- */
 .hero{text-align:center;padding:0}
-/* the words fill the first screen on their own, the photo starts just below it */
-.hero>.wrap{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:28px 40px}
+/* the photo sits behind the words, darkened so the type stands out */
+.hero-top{position:relative;overflow:hidden;background:var(--ink);color:#fff;margin-top:-64px}
+.hero-bg,.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-bg img{animation:kb 16s var(--ease) both}
+.hero-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,17,.68) 0%,rgba(13,22,17,.54) 45%,rgba(13,22,17,.82) 100%)}
+.hero-top>.wrap{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:92px 44px}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .hero h1{font-size:clamp(52px,12.5vw,128px);margin:22px auto 0;max-width:11ch}
@@ -104,15 +110,14 @@ nav .call{min-height:42px;padding:0 1.1em;font-size:15px}
 .hero h1.drawn em path{stroke-dashoffset:0}
 .lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:34em;margin:24px auto 0}
 .hero .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
-.hero .shot{margin:0 auto;max-width:1180px;padding:0 var(--gut);position:relative}
-.hero .shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px}
-@media(max-width:640px){.hero .shot img{aspect-ratio:4/5}}
-.hero .tag{position:absolute;left:calc(var(--gut) + 16px);bottom:16px;background:var(--paper);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.hero .tag b{font:800 30px/1 var(--display);color:var(--accent)}
-.hero .tag span{font:500 13px/1.3 var(--body);color:var(--muted)}
+.hero-top .kicker{color:rgba(255,255,255,.82)}
+.hero-top .lead{color:rgba(255,255,255,.9)}
+.hero-top h1{text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero-top h1 em{color:var(--accent2)}
+.hero-top h1 em path{stroke:var(--accent2);opacity:.55}
 
 /* ticker */
-.ticker{overflow:hidden;border-block:1px solid var(--line);margin-top:clamp(40px,6vw,64px);padding:18px 0;white-space:nowrap}
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);margin-top:0;padding:18px 0;white-space:nowrap}
 .ticker .t{display:inline-flex;gap:38px;animation:tk 38s linear infinite;padding-right:38px}
 .ticker span{font:600 clamp(18px,2.4vw,26px)/1 var(--display);letter-spacing:-.01em;display:inline-flex;align-items:center;gap:38px}
 .ticker span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
@@ -281,7 +286,6 @@ footer .cp{margin-top:36px;font-size:13px;opacity:.55}
   .faq summary,.faq .a,form{text-align:left}
   .c-list{justify-items:center}
   .sw{align-items:center}.sw span{text-align:center}
-  .hero .tag{left:calc(var(--gut) + 12px);bottom:12px}
 }
 
 /* sticky call on phones */
@@ -327,6 +331,8 @@ footer .cp{margin-top:36px;font-size:13px;opacity:.55}
 <main id="top">
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-top">
+  <picture class="hero-bg"><source media="(max-width:640px)" srcset="img/hero-tall.jpg?h=c2969402"><img src="img/hero.jpg?h=7609f462" alt="A freshly painted kitchen and dining room" width="1100" height="619" fetchpriority="high"></picture>
   <div class="wrap">
     <div class="kicker rise">South Eastern PA &middot; 15+ years</div>
     <h1 class="rise" id="h1">Every wall done <em>right.<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 14 C 80 4, 170 18, 296 8"/></svg></em></h1>
@@ -336,9 +342,6 @@ footer .cp{margin-top:36px;font-size:13px;opacity:.55}
       <a class="btn btn-line" href="#color">Try a color on the wall</a>
     </div>
   </div>
-  <div class="shot rise">
-    <picture><source media="(max-width:640px)" srcset="img/hero-tall.jpg?h=c2969402"><img src="img/hero.jpg?h=7609f462" alt="A freshly painted kitchen and dining room" width="1100" height="619" fetchpriority="high"></picture>
-    <div class="tag"><b>15+</b><span>years painting<br>South Eastern PA</span></div>
   </div>
   <div class="ticker rise" aria-hidden="true"><div class="t" id="tk"></div></div>
 </section>
