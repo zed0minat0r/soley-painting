@@ -87,13 +87,14 @@ nav{position:sticky;top:0;z-index:50;background:rgba(243,238,228,.86);backdrop-f
 nav.sc{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font:800 21px/1 var(--display);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:12px;height:22px;border-radius:3px 3px 6px 6px;background:var(--accent);display:inline-block;transform:rotate(14deg)}
 .logo small{font:500 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-left:2px}
 nav .call{min-height:42px;padding:0 1.1em;font-size:15px}
 @media(max-width:420px){.logo small{display:none}}
 
 /* ---------- HERO ---------- */
-.hero{text-align:center;padding:clamp(48px,9vw,110px) 0 0}
+.hero{text-align:center;padding:0}
+/* the words fill the first screen on their own, the photo starts just below it */
+.hero>.wrap{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:28px 40px}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .hero h1{font-size:clamp(52px,12.5vw,128px);margin:22px auto 0;max-width:11ch}
@@ -103,7 +104,7 @@ nav .call{min-height:42px;padding:0 1.1em;font-size:15px}
 .hero h1.drawn em path{stroke-dashoffset:0}
 .lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:34em;margin:24px auto 0}
 .hero .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
-.hero .shot{margin:clamp(40px,7vw,72px) auto 0;max-width:1180px;padding:0 var(--gut);position:relative}
+.hero .shot{margin:0 auto;max-width:1180px;padding:0 var(--gut);position:relative}
 .hero .shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px}
 @media(max-width:640px){.hero .shot img{aspect-ratio:4/5}}
 .hero .tag{position:absolute;left:calc(var(--gut) + 16px);bottom:16px;background:var(--paper);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.18)}
@@ -316,7 +317,7 @@ footer .cp{margin-top:36px;font-size:13px;opacity:.55}
 
 <nav id="nav">
   <div class="wrap">
-    <a class="logo rise" href="#top"><i></i>Soley's<small>Painting</small></a>
+    <a class="logo rise" href="#top">Soley's<small>Painting</small></a>
     <a class="btn btn-fill call rise" href="tel:+14849485573">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
       Call Sean</a>
@@ -472,7 +473,7 @@ footer .cp{margin-top:36px;font-size:13px;opacity:.55}
 
 <footer>
   <div class="wrap">
-    <div class="logo"><i></i>Soley's<small>Painting</small></div>
+    <div class="logo">Soley's<small>Painting</small></div>
     <div class="ft">
       <span>Painting &amp; Home Improvements<br>South Eastern PA</span>
       <a href="tel:+14849485573">(484) 948-5573</a>
